@@ -1,9 +1,13 @@
 package library;
 
-import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 class LibraryTest {
     private static final LocalDate DAY = LocalDate.of(2025, 1, 1);
     private static final String ISBN = "978-0134685991";
@@ -66,5 +70,16 @@ class LibraryTest {
         }
         assertThrows(IllegalStateException.class,
             () -> library.lend("M-01", "C-006", DAY));
+    }
+        @Test
+    void searchByTitleShouldFindBookIgnoringCase() {
+        Library library = new Library();
+        library.addBook(new Book("ISBN-1", "Software Engineering", 2016));
+        library.addBook(new Book("ISBN-2", "Cooking Basics", 2020));
+
+        List<Book> result = library.searchByTitle("software");
+
+        assertEquals(1, result.size());
+        assertEquals("Software Engineering", result.get(0).getTitle());
     }
 }

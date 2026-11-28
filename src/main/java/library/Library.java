@@ -75,4 +75,13 @@ public class Library {
         }
         throw new IllegalStateException("Copy is not on loan: " + inventoryNumber);
     }
+        public List<Book> searchByTitle(String keyword) {
+        List<Book> result = new ArrayList<>();
+        for (Book b : books.values()) {
+            if (b.getTitle().toLowerCase().contains(keyword.toLowerCase())) {
+                result.add(b);
+            }
+        }
+        return result;
+    }
 }
